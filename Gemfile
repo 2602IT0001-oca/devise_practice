@@ -65,7 +65,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "device", "~> 0.0.0"
-
-#Devise
+# Devise
 gem "devise"

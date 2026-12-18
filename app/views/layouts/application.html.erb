@@ -24,6 +24,12 @@
   </head>
 
   <body>
+    <% if notice.present? %>
+      <p role="status" data-turbo-temporary><%= notice %></p>
+    <% end %>
+    <% if alert.present? %>
+      <p role="alert" data-turbo-temporary><%= alert %></p>
+    <% end %>
     <%= yield %>
   </body>
 </html>
