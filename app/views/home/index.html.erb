@@ -1,5 +1,9 @@
 <h1>トップ画面</h1>
 
-<%= link_to "ログイン", new_user_session_path %>
-|
-<%= link_to "サインアップ", new_user_registration_path %>
+<% if user_signed_in? %>
+  <%= link_to "マイページ", mypage_path %>
+<% else %>
+  <%= link_to "ログイン", new_user_session_path %>
+  |
+  <%= link_to "サインアップ", new_user_registration_path %>
+<% end %>

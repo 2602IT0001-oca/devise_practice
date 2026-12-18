@@ -14,6 +14,17 @@ class RegistrationTest < ActionDispatch::SystemTestCase
 
     assert_current_path mypage_path
     assert_text "花子"
+    click_link "プロフィールを編集"
+    fill_in "名前", with: "春子"
+    fill_in "現在のパスワード", with: "password"
+    click_button "更新する"
+
+    assert_current_path root_path
+    assert_no_link "ログイン"
+    assert_no_link "サインアップ"
+    click_link "マイページ"
+    assert_text "春子"
+
     click_button "ログアウト"
     assert_current_path root_path
     assert_link "ログイン"
