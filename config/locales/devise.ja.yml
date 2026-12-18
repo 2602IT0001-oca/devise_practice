@@ -1,0 +1,42 @@
+ja:
+  errors:
+    format: "%{attribute}%{message}"
+  devise:
+    registrations:
+      signed_up: "サインアップが完了しました。ログイン中です。"
+      updated: "プロフィールを更新しました。"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+    failure:
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      not_found_in_database: "メールアドレスまたはパスワードが正しくありません。"
+      unauthenticated: "ログインまたはサインアップしてください。"
+      already_authenticated: "すでにログインしています。"
+  activerecord:
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワードの確認
+        current_password: 現在のパスワード
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "は登録済みです。ログインしてください。"
+              invalid: "の形式を確認してください。"
+              blank: "を入力してください。"
+            name:
+              blank: "を入力してください。"
+            password:
+              blank: "を入力してください。"
+              too_short: "は%{count}文字以上で入力してください。"
+              too_long: "は%{count}文字以内で入力してください。"
+            password_confirmation:
+              confirmation: "が一致しません。"
+            current_password:
+              invalid: "が正しくありません。"
+              blank: "を入力してください。"
