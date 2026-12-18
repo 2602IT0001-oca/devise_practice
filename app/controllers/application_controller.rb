@@ -28,4 +28,13 @@ class ApplicationController < ActionController::Base
   def after_sign_out_path_for(resource_or_scope)
     root_path
   end
+
+  private
+
+  # Codespaces can forward a localhost Origin alongside the external HTTPS host.
+  # Rails still verifies the authenticity token independently.
+  def valid_request_origin?
+    super || (request.origin == "https://localhost:3000" &&
+      request.base_url == Rails.configuration.x.codespaces_origin)
+  end
 end
