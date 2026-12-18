@@ -5,14 +5,13 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  before_action :congfigure_permitted_parameters,
-  if: :devise_controller?
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
 
-  def congfigure_permitted_parameters
+  def configure_permitted_parameters
     devise_parameter_sanitizer.permit(
-      :sign_up
+      :sign_up,
       keys: [:name]
     )
 
@@ -24,7 +23,6 @@ class ApplicationController < ActionController::Base
 
   def after_sign_in_path_for(resource)
     mypage_path
-
   end
 
   def after_sign_out_path_for(resource_or_scope)
